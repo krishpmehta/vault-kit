@@ -1,9 +1,9 @@
 ---
 type: note
 date: 2026-12-07
-description: "Vault Kit v1.3: the instructions Claude follows to set up, upgrade or repair a personal vault."
+description: "Vault Kit v1.4: the instructions Claude follows to set up, upgrade or repair a personal vault."
 ---
-# Vault Kit v1.3
+# Vault Kit v1.4
 
 > [!important] Claude, start here
 > This file tells you how to build a personal vault: a folder of markdown files
@@ -42,6 +42,7 @@ You don't need to read past this section. Claude reads the rest. The guide, with
 - If the person's first message already answers a question, don't ask it.
 - Where an answer is missing and nobody can be asked, leave that part empty and note it in step 7's feedback file.
 - Write every path relative to this folder, as in `System/Formats/Idea Format.md`. Never write an absolute path: the person may move the folder or clone it elsewhere.
+- Language: reply in the language the person writes in, or the one they name in question 3. Write the persona, profile, idea, log text and closing message in that language. Keep headings, keys and the template rules in English, and translate the fixed persona line and the log lines with the same meaning.
 
 ### Placeholders
 
@@ -64,7 +65,7 @@ You don't need to read past this section. Claude reads the rest. The guide, with
 
 ### Step 2. Introduce and ask
 
-Send one message. First these lines, as written. Send them even when the first message already answered the questions: the person must see what is fixed and the privacy line.
+Send one message, in the language of the person's first message. First these lines, translated if needed, meaning unchanged. Send them even when the first message already answered the questions: the person must see what is fixed and the privacy line.
 
 > Before we start, three things.
 > 1. **You choose** my name and personality.
@@ -78,10 +79,10 @@ Then the questions. Leave out any the first message already makes plain, includi
 1. What's your first name, what do you do, and which two to four areas of your life should the notes cover? For example: Study, Work, Climbing.
 2. How comfortable are you with computers and tech: new to this, comfortable, or technical?
 3. What should I be called, what personality should I have, and which language and form of address should I use? Personality examples: a calm butler, a friendly coach, a blunt engineer, or plain and neutral.
-4. Is this folder backed up already, for example by OneDrive, iCloud, Dropbox, Time Machine, File History or git?
+4. Is this folder backed up already, for example by OneDrive, iCloud, Dropbox, Time Machine, File History or git? "I don't know" is a fine answer.
 5. One idea you had lately, in a line or two? It becomes your first note.
 
-Wait for the answers. Ask again only for questions 1 to 3, and only once. Every later step runs without stopping, except the git name question in step 10.
+Leave out question 4 if the folder's own path already shows OneDrive, iCloud Drive or Dropbox. Wait for the answers. Ask again only for missing answers to questions 1 to 3, once, as one short sentence in their language with the options spelled out. Every later step runs without stopping, except the git name question in step 10.
 
 ### Step 3. Build the folders
 
@@ -90,8 +91,11 @@ Wait for the answers. Ask again only for questions 1 to 3, and only once. Every 
 ├── CLAUDE.md
 ├── Me.md
 ├── Ideas/
+│   └── Idea Map.base
 ├── Efforts/
+│   └── Project Map.base
 ├── Logs/
+│   └── Log Map.base
 ├── Attachments/
 └── System/
     ├── Vault Map.md
@@ -121,15 +125,15 @@ Write each file in [[#Templates]] to the path in its heading.
 
 ### Step 6. Backup
 
-Act on the answer to question 4. "I use git" counts as an answer. Take the first bullet that fits.
+Act on the answer to question 4, or on the folder's path if it lies inside OneDrive, iCloud Drive or Dropbox. "I use git" counts as an answer. "I don't know" means not backed up. Take the first bullet that fits.
 
 - **Git, or the level is `technical`, `git` is installed and nothing else backs the folder up:** if no repository exists here, run `git init`. Add to *Working with* in `Me.md`: "After a session that changed files, I commit with a one-line message." The first commit comes in step 10.
 - **Backed up by something else:** nothing to do.
-- **Not backed up:** put the simplest fix in the closing message: move this folder into their cloud folder (OneDrive, iCloud Drive or Dropbox), then reopen it in Claude Code. Moving the folder breaks nothing.
+- **Not backed up:** put one fix in the closing message, for their system only: OneDrive on Windows, iCloud Drive on a Mac. Say in one line to move this folder into it, then open it again in Claude Code; moving it breaks nothing. *New to this:* offer to walk them through it instead of giving the steps.
 
 ### Step 7. First run
 
-1. Save the idea from question 5 by following the Vault Map, the way any later session would. Tags from the list may be used without asking. No idea given: skip this item.
+1. Save the idea from question 5 by following the Vault Map, the way any later session would, but ask no capture questions: leave unanswered sections empty. Tags from the list may be used without asking. No idea given: skip this item.
 2. Write today's log, with `tags: [admin]`. Under *What happened*: "Set up the vault." and "Saved the idea [[<idea name>]]." Leave *Notes* empty.
 3. Write `System/kit-feedback.md`: frontmatter `type: note`, today's `date`, `description: "What was unclear during setup."`, then a bullet for each question you had to repeat, each guess you made and each step that failed. Name placeholders without braces, as in "the TAGS placeholder". Write "Nothing to report." if there were none.
 
@@ -153,12 +157,12 @@ Check each point. Fix what fails, and add one line per fix to the feedback file.
 
 1. Add a line to the feedback file for anything that went wrong or was guessed since step 7.
 2. If step 6 ran `git init`: write `.gitignore` with the two lines `.obsidian/workspace.json` and `.obsidian/workspace-mobile.json`. Commit everything with the message `Set up vault`. If git has no `user.name`, ask for a name and email and pass them with `git -c`; never change the global git config. Git does not keep empty folders; that is fine.
-3. Send the closing message below, written in the new personality. *New to this:* explain each term once, the first time it appears. *Technical:* items 1, 2, 5 and 6 only, one line each.
+3. Send the closing message below, written in the new personality. *New to this:* items 1, 2, 3 (one example only) and, if needed, the backup line; explain each term once; keep the rest for later. *Comfortable:* all items. *Technical:* items 1, 2, 5 and 6 only, one line each.
 
 #### Closing message
 
 1. What you built, in three lines.
-2. **Next session:** start a new session in this folder. `CLAUDE.md` makes me read `Me.md` first, every time, without being asked.
+2. **Next time:** open the Claude app, click **Code**, start a new session, and check that this folder is selected below the message box. I read `Me.md` by myself, so there is no need to introduce yourself. The normal chat does not know you; only the Code tab in this folder does.
 3. **Try this week:**
    - "Save this idea: …"
    - "Log that I …"
