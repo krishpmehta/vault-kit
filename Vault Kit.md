@@ -21,7 +21,7 @@ description: "Vault Kit v1.3: the instructions Claude follows to set up, upgrade
 
 ## For the person
 
-You don't need to read past this section. Claude reads the rest. The illustrated guide, with setup steps: https://krishpmehta.github.io/vault-kit/
+You don't need to read past this section. Claude reads the rest. The guide, with setup steps: https://github.com/krishpmehta/vault-kit#readme
 
 - **What this is.** A folder of plain text notes that your assistant reads at the start of each session. That's how it remembers you.
 - **What you choose.** Your assistant's name and personality.
