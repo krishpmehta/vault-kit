@@ -1,0 +1,10 @@
+# Public files only; everything else in this vault folder stays private.
+*
+!.gitignore
+!.nojekyll
+!README.md
+!Vault Kit.md
+!index.html
+!site/
+!site/page.src.html
+!site/build.py
